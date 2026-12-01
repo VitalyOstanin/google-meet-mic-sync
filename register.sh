@@ -1,13 +1,25 @@
 #!/bin/sh
 set -eu
 
-if [ "$#" -ne 1 ] || ! printf '%s\n' "$1" | rg -q '^[a-p]{32}$'; then
-    printf 'Использование: %s <идентификатор расширения Brave>\n' "$0" >&2
+usage() {
+    printf 'Usage: %s <extension-id> [brave|chrome|chromium|edge]\n' "$0" >&2
     exit 2
+}
+
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ] || ! printf '%s\n' "$1" | rg -q '^[a-p]{32}$'; then
+    usage
 fi
 
+case "${2-brave}" in
+    brave) browser_dir=BraveSoftware/Brave-Browser ;;
+    chrome) browser_dir=google-chrome ;;
+    chromium) browser_dir=chromium ;;
+    edge) browser_dir=microsoft-edge ;;
+    *) usage ;;
+esac
+
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
-host_dir="${XDG_CONFIG_HOME:-$HOME/.config}/BraveSoftware/Brave-Browser/NativeMessagingHosts"
+host_dir="${XDG_CONFIG_HOME:-$HOME/.config}/$browser_dir/NativeMessagingHosts"
 host_name=local.meet_system_microphone
 mkdir -p "$host_dir"
 tmp_manifest=$(mktemp "$host_dir/.$host_name.XXXXXX")

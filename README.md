@@ -2,7 +2,7 @@
 
 English | [Русский](README.ru.md)
 
-A Brave extension for Linux that keeps the Google Meet microphone button in sync with the system mute state of the default audio input.
+A Chromium-based browser extension for Linux that keeps the Google Meet microphone button in sync with the system mute state of the default audio input.
 
 ## Contents
 
@@ -20,14 +20,16 @@ Use one joined Meet tab for automatic unmute. The extension recognizes English a
 
 ## Installation
 
-You need [Brave](https://brave.com/) on Linux, Python 3, `pactl`, `jq`, and `rg`.
+Tested as an installed extension in [Brave](https://brave.com/) on Linux. Google Chrome, Chromium, and Microsoft Edge on Linux provide the required extension APIs and have registration options below. A full test of the installed extension in those browsers is pending. These instructions use the standard browser configuration directories.
+
+You need Python 3, `pactl`, `jq`, and `rg`.
 
 1. Clone the repository with `git clone https://github.com/VitalyOstanin/google-meet-mic-sync.git`.
-2. Open `brave://extensions`, enable *Developer mode*, and choose *Load unpacked*.
-3. Select the directory containing [manifest.json](manifest.json). Copy the extension ID shown by Brave.
-4. Run `./register.sh <extension-id>` from the directory and reload any open Meet page.
+2. Open your browser’s extensions page (`brave://extensions`, `chrome://extensions` in Chrome or Chromium, or `edge://extensions`), enable *Developer mode*, and choose *Load unpacked*.
+3. Select the directory containing [manifest.json](manifest.json). Copy the extension ID shown by your browser.
+4. Run `./register.sh <extension-id> <browser>` from the directory. Use `brave`, `chrome`, `chromium`, or `edge`. You can omit the browser argument for Brave. Then reload any open Meet page.
 
-To update, run `git pull` and reload the extension in Brave. If you move the directory or the extension ID changes, run the registration script again.
+To update, run `git pull` and reload the extension in your browser. If you move the directory or the extension ID changes, run the registration script again.
 
 ## Permissions and privacy
 
